@@ -12,7 +12,7 @@ fig = plt.figure(figsize=(W, H)); bg = fig.add_axes([0, 0, 1, 1]); bg.set_xlim(0
 COL = [('#b2442c', 'PROBLEM'), ('#8c6d1f', 'DIAGNOSIS'), ('#1b5e8c', 'METHOD'), ('#3c8c6e', 'EVIDENCE')]
 X0 = [0.12, 3.36, 6.60, 9.98]; WID = [3.06, 3.06, 3.20, 3.18]
 TITLES = ['Deep-network errors persist\non unseen tools', 'Variance inflation predicts\nthe coverage loss', 'Fusion that models the\npersistent error', 'Calibrated intervals,\nbetter decisions']
-bg.text(W / 2, H - 0.13, 'Calibrated RUL prediction of cutting tools under persistent deep-network errors', ha='center', va='top', fontsize=12.5, fontweight='bold', color=INK)
+bg.text(W / 2, H - 0.13, 'Coloured-noise state estimation with deep soft sensors for calibrated remaining-useful-life prediction of cutting tools', ha='center', va='top', fontsize=12.5, fontweight='bold', color=INK)
 for i, ((c, tag), x, w, t) in enumerate(zip(COL, X0, WID, TITLES)):
     bg.add_patch(FancyBboxPatch((x, 0.12), w, H - 0.68, boxstyle='round,pad=0.0,rounding_size=0.08', fc='white', ec=c, lw=1.3))
     bg.add_patch(FancyBboxPatch((x, H - 1.18), w, 0.62, boxstyle='round,pad=0.0,rounding_size=0.08', fc=c, ec=c, lw=1.3))
@@ -38,9 +38,9 @@ ax.set_xlim(0, 30); ax.set_ylim(-0.25, 1.05); ax.set_xlabel('lag (windows)'); ax
 ax.legend(loc='upper right', fontsize=6.8, handlelength=1.4)
 psi = np.array([p['psi'] for v in P.values() for p in v]); kap = np.array([p['kappa'] for v in P.values() for p in v])
 bg.text(0.24, 1.36, 'Held-out residuals, PHM2010 + NUAA (median, IQR)', fontsize=7.4, color=MID, va='top')
-bg.text(0.24, 1.08, f'• {np.percentile(psi,10):.0%}–{psi.max():.0%} of error variance persists', fontsize=7.8, va='top')
-bg.text(0.24, 0.80, f'• nominal spread too small by ×{np.percentile(kap,10):.1f}–{kap.max():.1f}', fontsize=7.8, va='top')
-bg.text(0.24, 0.52, '• also in 13 further tools and 100 engines', fontsize=7.8, va='top')
+bg.text(0.24, 1.08, f'• here: {np.percentile(psi,10):.0%}–{psi.max():.0%} of error variance persists', fontsize=7.8, va='top')
+bg.text(0.24, 0.80, f'• here: nominal spread too small by ×{np.percentile(kap,10):.1f}–{kap.max():.1f}', fontsize=7.8, va='top')
+bg.text(0.24, 0.52, '• about ⅔ or more on all 53 tools and 100 engines', fontsize=7.8, va='top')
 bg.text(0.24, 0.27, '→ naive fusion is over-confident', fontsize=8.2, va='top', fontweight='bold', color='#b2442c')
 # ---------- 2. variance-inflation diagnostic: predicted vs observed coverage
 L = pickle.load(open('out/v7_law.pkl', 'rb'))
@@ -89,10 +89,10 @@ for j, (m, nm, mk, col, fill) in enumerate(MS):
 ax.set_xticks(range(4)); ax.set_xticklabels([n for _, n in DS]); ax.set_ylim(15, 102); ax.set_ylabel('interval coverage (%)')
 ax.legend(loc='lower right', fontsize=6.5, ncol=2, handletextpad=0.1, columnspacing=0.6)
 ax.text(3.45, 91, '90%', fontsize=6.6, color=MID, va='bottom', ha='right')
-bg.text(10.08, 1.36, '40 tools, 4 datasets (*held out), 18 baselines', fontsize=7.4, color=MID, va='top')
+bg.text(10.08, 1.36, '40 tools, 4 datasets (*held out), 21 baselines', fontsize=7.4, color=MID, va='top')
 bg.text(10.08, 1.08, '• calibrated coverage 89–94% on every dataset', fontsize=7.8, va='top')
-bg.text(10.08, 0.80, '• late-life error lower than all 16 alternatives', fontsize=7.8, va='top')
-bg.text(10.08, 0.52, '• interval score lower than 14 of 16', fontsize=7.8, va='top')
+bg.text(10.08, 0.80, '• interval score lower than 17 of 19', fontsize=7.8, va='top')
+bg.text(10.08, 0.52, '• late-life error lower than all 19', fontsize=7.8, va='top')
 bg.text(10.08, 0.27, '→ lowest replacement cost rate', fontsize=8.2, va='top', fontweight='bold', color='#3c8c6e')
 fig.savefig('figures/graphical_abstract.png', dpi=200); fig.savefig('figures/graphical_abstract.pdf')
 print('psi range', psi.min(), np.percentile(psi, 10), psi.max(), 'kappa', kap.min(), np.percentile(kap, 10), kap.max())

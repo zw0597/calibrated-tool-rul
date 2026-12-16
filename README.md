@@ -1,8 +1,8 @@
-# Calibrated remaining-useful-life prediction of cutting tools under persistent deep-network errors
+# Coloured-noise state estimation with deep soft sensors for calibrated remaining-useful-life prediction of cutting tools
 
 Code and processed results for the manuscript
 
-> Y. Liu, Z. Zeng, Y. Chen, P. Zhang, S. Du, Z. Tian, W. Zeng, *Calibrated remaining-useful-life prediction of cutting tools under persistent deep-network errors*, manuscript submitted for publication.
+> Y. Liu, Z. Zeng, Y. Chen, P. Zhang, S. Du, Z. Tian, W. Zeng, *Coloured-noise state estimation with deep soft sensors for calibrated remaining-useful-life prediction of cutting tools*, manuscript submitted for publication.
 
 The repository contains everything needed to reproduce every table and figure of the paper:
 
