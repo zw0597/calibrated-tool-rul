@@ -7,7 +7,7 @@ import v6_analysis as V
 from v7_decision import preds, MS, NAMES, leads
 from pipeline import INSP
 DSS = ['PHM', 'NUAA', 'MILL', 'MATWI']; RS = (10, 20); CI = 0.05
-USES_INSP = {'DE+', 'DE+CP', 'CQR+', 'Wiener', 'WienerC', 'WienerARCP', 'PF', 'PFC', 'MCprior', 'OursCP', 'StackCP'}
+USES_INSP = {'DE+', 'DE+CP', 'CQR+', 'Wiener', 'WienerC', 'WienerARCP', 'PF', 'PFC', 'MCprior', 'EKFCP', 'UKFCP', 'AEKFCP', 'OursCP', 'StackCP'}
 def ninsp(ds, t, trep):
     dt = INSP[ds]; return int(np.floor((trep - 1e-9) / dt)) if trep > 0 else 0
 def tool_outcome(ds, t, m, lead):

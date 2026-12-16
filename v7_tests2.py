@@ -11,7 +11,7 @@ from lib import tags, tfail
 from v7_tests import preds as _p0
 def preds(ds, t, scen, m): return _p0(ds, t, scen, m)
 DSS = ['PHM', 'NUAA', 'MILL', 'MATWI']
-BASE = ['OursCP', 'StackCP', 'DE', 'DE+', 'DE+CP', 'MCD', 'CQRraw', 'QR+', 'CQR', 'CQR+', 'Wiener', 'WienerC', 'WienerNetK', 'WienerARCP', 'PF', 'PFC', 'PFNet', 'MCprior']
+BASE = ['OursCP', 'StackCP', 'DE', 'DE+', 'DE+CP', 'MCD', 'CQRraw', 'QR+', 'CQR', 'CQR+', 'Wiener', 'WienerC', 'WienerNetK', 'WienerARCP', 'PF', 'PFC', 'PFNet', 'MCprior', 'EKFCP', 'UKFCP', 'AEKFCP']
 def van_elteren(groups):
     num = 0.0; var = 0.0
     for d in groups:

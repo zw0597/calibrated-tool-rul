@@ -2,7 +2,7 @@
   python make_sig_v7b.py -> tables/tab_signif.tex, tables/tab_Ssignif_none.tex"""
 import pickle, re, numpy as np
 BN = [('OursCP', r'Framework alone$^\ast$'), ('DE', 'DE'), ('DE+', 'DE+'), ('DE+CP', 'DE+CP'), ('MCD', 'MCD'), ('CQRraw', 'QR'), ('QR+', 'QR+'), ('CQR', 'CQR'), ('CQR+', 'CQR+'),
-      ('Wiener', 'Wiener'), ('WienerC', 'Wiener-C'), ('WienerNetK', 'Wiener-Net'), ('WienerARCP', 'Wiener-AR'), ('PF', 'PF'), ('PFC', 'PF-C'), ('PFNet', 'PF-Net'), ('MCprior', 'Law')]
+      ('Wiener', 'Wiener'), ('WienerC', 'Wiener-C'), ('WienerNetK', 'Wiener-Net'), ('WienerARCP', 'Wiener-AR'), ('PF', 'PF'), ('PFC', 'PF-C'), ('PFNet', 'PF-Net'), ('MCprior', 'Law'), ('EKFCP', 'EKF'), ('UKFCP', 'UKF'), ('AEKFCP', 'Adaptive KF')]
 def fp(p): return '$<$0.001' if p < 0.001 else f'{p:.3f}'
 def num(v): return f'{v:.0f}' if abs(v) >= 100 else f'{v:.1f}'
 def cell(r):
@@ -22,8 +22,8 @@ def build(scen, label, cap):
     open('tables/tab_' + label.split(':')[1] + '.tex', 'w').write('\n'.join(L) + '\n')
 cap = (r'Paired comparison of the proposed (stacked, calibrated) method with each alternative over the 40 test tools of the four tool datasets (%s): '
        r'mean difference Proposed $-$ alternative in percentage points with a dataset-stratified bootstrap 95\%% confidence interval (10\,000 resamples); '
-       r'$p$-value of the van Elteren test (signed-rank test stratified by dataset) with Holm correction over the 16 alternatives of each endpoint; number of tools on which the proposed method is better. '
-       r'NIS: interval score (raw intervals for DE, DE+, MCD, QR and QR+; DE+CP, CQR, CQR+ and Wiener-AR use the two-layer conformal step); late-life error: MAE over the second half of life normalised by the tool life. Negative values favour the proposed method. '
+       r'$p$-value of the van Elteren test (signed-rank test stratified by dataset) with Holm correction over the 19 alternatives of each endpoint; number of tools on which the proposed method is better. '
+       r'NIS: interval score (raw intervals for DE, DE+, MCD, QR and QR+; DE+CP, CQR, CQR+, Wiener-AR, EKF, UKF and the adaptive KF use the two-layer conformal step); late-life error: MAE over the second half of life normalised by the tool life. Negative values favour the proposed method. '
        r'$^\ast$Ablation, not part of the Holm family (unadjusted $p$). The 27 tools of the development datasets were used to design the method; the $p$-values are descriptive.')
 build('insp', 'tab:signif', cap % 'periodic inspections')
 build('none', 'tab:Ssignif_none', cap % 'mounting record only')

@@ -8,6 +8,7 @@ def clean(t):
     t = t.replace('``', '\u201c').replace("''", '\u201d').replace('---', '\u2014').replace('--', '\u2013').replace('\\&', '&').replace('\\%', '%')
     t = t.replace('~', '\u00a0').replace('\\today', datetime.date.today().strftime('%-d %B %Y'))
     t = re.sub(r'\\url\{([^}]*)\}', r'\1', t); t = re.sub(r'\\\\\[[^\]]*\]', '\n', t); t = t.replace('\\\\', '\n')
+    t = t.replace('\\ ', ' ').replace('\\,', ' ')
     return t
 doc = Document(); sec = doc.sections[0]; sec.page_height, sec.page_width = Cm(29.7), Cm(21.0)
 for m in ('left_margin', 'right_margin', 'top_margin', 'bottom_margin'): setattr(sec, m, Cm(2.5))

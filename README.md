@@ -2,7 +2,7 @@
 
 Code and processed results for the manuscript
 
-> Y. Liu, Z. Zeng, Y. Chen, P. Zhang, S. Du, Z. Tian, W. Zeng, *Calibrated remaining-useful-life prediction of cutting tools under persistent deep-network errors*, submitted to *Reliability Engineering & System Safety*.
+> Y. Liu, Z. Zeng, Y. Chen, P. Zhang, S. Du, Z. Tian, W. Zeng, *Calibrated remaining-useful-life prediction of cutting tools under persistent deep-network errors*, manuscript submitted for publication.
 
 The repository contains everything needed to reproduce every table and figure of the paper:
 
@@ -161,6 +161,13 @@ Earlier `make_*_v4`…`v6` scripts produce the tables of previous manuscript ver
 ## 4g. Version 1.5.1
 
 * History-aware sequence baselines (Supplementary Section on sequence baselines): `v7_seq.py` (SEQ+), `v7_seqtune.py` (nested tuning of SEQ and SEQ-ev over 16 configurations, selection by inner interval score), `v7_seqtune_report.py`, table `make_tab_seq_v7.py`.
+
+## 4h. Version 1.6.0
+
+* Kalman-type baselines on the proposed state model: `v7_ekf_baselines.py` (extended, unscented and Sage-Husa adaptive Kalman filters with the same wear law, AR(1) bias states, priors, inspections and two-layer conformal step), results in `out/v7_kf.pkl`; supplementary tables `make_tab_kf_timing.py`.
+* Computing cost of the complete online step: `v7_timing.py` (networks, grid-filter bank, stacking and conformal step, single thread; `taskpolicy -c background` for one efficiency core), results in `out/v7_timing_pcore.pkl` and `out/v7_timing_ecore.pkl`.
+* The Kalman baselines are included in the stratified tests (`v7_tests2.py`, `make_sig_v7b.py`), the per-window robustness table (`v7_tests_robust.py`), the replacement study (`v7_decision.py`, `v7_decision2.py`) and the main results table (`make_tab_main_cep.py`).
+* Manuscript and supplement generators for the CEP version: `make_tab_main_cep.py`, `make_tab_cep_extra.py`, `figs_cep_f4.py`--`figs_cep_f8.py`, `highlights_to_docx.py`, `cover_to_docx.py`.
 
 ## 5. Code map
 

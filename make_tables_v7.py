@@ -17,7 +17,7 @@ def agg(ds, scen, m):
         SC = pickle.load(open('out/v7_stack_ctrl.pkl', 'rb'))
         per = [tool_metrics(t, SC[ds][t][scen]['StackCtrlCP']) for t in tags(ds)]
         return {k: np.nanmean([q[k] for q in per]) for k in per[0]}, per
-    if m in ('DE+CP', 'WienerAR', 'WienerARCP'):
+    if m in ('DE+CP', 'WienerAR', 'WienerARCP', 'EKF', 'UKF', 'AEKF', 'EKFCP', 'UKFCP', 'AEKFCP'):
         import v6_analysis as V
         per = [tool_metrics(t, V.preds(ds, t, scen, m)) for t in tags(ds)]
         return {k: np.nanmean([q[k] for q in per]) for k in per[0]}, per

@@ -38,6 +38,7 @@ def preds(ds, t, scen, m):
     import make_tables_v5 as M
     if m == 'DE+CP': return _pk('out/v7_deplus_cp.pkl')[ds][t][scen]
     if m in ('WienerAR', 'WienerARCP'): return _pk('out/v7_wiener_ar.pkl')[ds][t][scen][m]
+    if m in ('EKF', 'UKF', 'AEKF', 'EKFCP', 'UKFCP', 'AEKFCP'): return _pk('out/v7_kf.pkl')[ds][t][scen][m]
     if m in ('DE+', 'QR+'): return M.DA[ds][t][scen][m]
     if m == 'CQR+': return _pk('out/v6_cqrplus.pkl')[ds][t][scen]['CQR+']
     if m == 'WienerC': return _pk('out/v6_wiener_cov.pkl')[ds][t][scen]

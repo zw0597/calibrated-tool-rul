@@ -10,8 +10,8 @@ def preds(ds, t, scen, m):
 V.preds = preds
 V.DSS = ['PHM', 'NUAA', 'MILL', 'MATWI']
 NT = sum(len(V.tags(d)) for d in V.DSS)
-MS = ('Pop', 'DE', 'DE+', 'DE+CP', 'CQR', 'CQR+', 'Wiener', 'WienerC', 'WienerARCP', 'PF', 'PFC', 'MCprior', 'OursCP', 'StackCP')
-NAMES = [('Pop', 'Pop (time-based)'), ('DE', 'DE'), ('DE+', 'DE+'), ('DE+CP', 'DE+CP'), ('CQR', 'CQR'), ('CQR+', 'CQR+'), ('Wiener', 'Wiener'), ('WienerC', 'Wiener-C'), ('WienerARCP', 'Wiener-AR'), ('PF', 'PF'), ('PFC', 'PF-C'), ('MCprior', 'Law'), ('OursCP', 'Framework alone'), ('StackCP', 'Proposed')]
+MS = ('Pop', 'DE', 'DE+', 'DE+CP', 'CQR', 'CQR+', 'Wiener', 'WienerC', 'WienerARCP', 'PF', 'PFC', 'MCprior', 'EKFCP', 'UKFCP', 'AEKFCP', 'OursCP', 'StackCP')
+NAMES = [('Pop', 'Pop (time-based)'), ('DE', 'DE'), ('DE+', 'DE+'), ('DE+CP', 'DE+CP'), ('CQR', 'CQR'), ('CQR+', 'CQR+'), ('Wiener', 'Wiener'), ('WienerC', 'Wiener-C'), ('WienerARCP', 'Wiener-AR'), ('PF', 'PF'), ('PFC', 'PF-C'), ('MCprior', 'Law'), ('EKFCP', 'EKF'), ('UKFCP', 'UKF'), ('AEKFCP', 'Adaptive KF'), ('OursCP', 'Framework alone'), ('StackCP', 'Proposed')]
 import builtins
 R = V.decision(methods=MS)
 # cost rate (as v6_analysis.costrate, with the number of tools computed)

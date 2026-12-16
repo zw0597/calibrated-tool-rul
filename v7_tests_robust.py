@@ -9,7 +9,7 @@ from v2 import emask
 from v7_tests import preds
 from v7_tests2 import van_elteren
 DSS = ['PHM', 'NUAA', 'MILL', 'MATWI']
-ALT = [('DE+', 'DE+'), ('DE+CP', 'DE+CP'), ('QR+', 'QR+'), ('CQR+', 'CQR+'), ('WienerC', 'Wiener-C'), ('WienerARCP', 'Wiener-AR'), ('MCprior', 'Law')]
+ALT = [('DE+', 'DE+'), ('DE+CP', 'DE+CP'), ('QR+', 'QR+'), ('CQR+', 'CQR+'), ('WienerC', 'Wiener-C'), ('WienerARCP', 'Wiener-AR'), ('EKFCP', 'EKF'), ('UKFCP', 'UKF'), ('MCprior', 'Law')]
 def hl(d):
     d = np.asarray(d); w = [(d[i] + d[j]) / 2 for i in range(len(d)) for j in range(i, len(d))]; return np.median(w)
 def diffs(b, key):
