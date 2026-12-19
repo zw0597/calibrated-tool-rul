@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\centering
+\caption{Framework with three AI backbones for the wear-increment soft sensor (PHM2010: 3 tools, NUAA: 9 tools; periodic inspections; framework alone, $\omega_{\rm S}=1$). Error model identified from the nested held-out residuals (mean over outer folds); nMAE, coverage (PICP) and interval score (NWS) after the two-layer conformal step; raw intervals with the persistent-bias model and with independent errors (no bias states). RUL evidence, wear law and all settings unchanged.}
+\label{tab:backbone}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Error model} & \multicolumn{3}{c}{Calibrated} & \multicolumn{2}{c}{Raw, persistent bias} & Raw, indep.\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}\cmidrule(l){11-11}
+Dataset & Soft-sensor backbone & $\kappa_I$ & $\psi_I$ & $\phi_I$ & $n$MAE (\%) & PICP (\%) & NWS & PICP (\%) & NWS & PICP (\%) / NWS\\
+\midrule
+PHM2010 & 1D-CNN (paper) & 3.6 & 0.98 & 0.991 & 5.8 & 93.9 & 40 & 93.9 & 37 & 87.5 / 34\\
+ & BiLSTM & 3.9 & 0.98 & 0.988 & 6.5 & 93.5 & 43 & 93.2 & 37 & 87.8 / 34\\
+ & Transformer & 4.2 & 0.95 & 0.990 & 6.0 & 92.9 & 41 & 92.6 & 38 & 89.0 / 33\\
+\addlinespace
+NUAA & 1D-CNN (paper) & 3.5 & 0.90 & 0.976 & 27.3 & 92.4 & 147 & 86.9 & 141 & 75.2 / 215\\
+ & BiLSTM & 2.9 & 0.86 & 0.973 & 27.0 & 93.1 & 140 & 88.0 & 137 & 66.6 / 213\\
+ & Transformer & 4.5 & 0.84 & 0.967 & 27.6 & 91.7 & 155 & 86.1 & 147 & 75.6 / 205\\
+\bottomrule
+\end{tabular}
+\end{table*}
