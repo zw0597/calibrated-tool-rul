@@ -46,3 +46,17 @@ MAE are secondary. No setting is changed after the first result on these data is
 
 All results are reported whatever they are, with the same tables and tests as for the other datasets, including any baseline
 that outperforms the method.
+
+## 5. Amendment 1 (19 December 2026, after reading the file index and one run file, before any network was trained or any result computed)
+
+1. **Time unit.** The attribute of `cumulated_tool_contact_time` says `min`, but the values grow by about 4.4 per run of 4.4 s
+   (the length of each controller record); the values are used as seconds.
+2. **Measured runs (§3.4).** The VB labels are rounded to 1 µm and the contact times to 1 s, so the breakpoints of the
+   piecewise-linear VB(C) curve are identified as the knots of the minimal piecewise-linear interpolation of the labels with an
+   error bound of 1 µm (greedy fit anchored at each knot, starting at the first run). This gives 9–15 measured runs per tool,
+   one per 40–60 runs, consistent with the data paper (one measurement per about 40 runs). The tolerance was chosen from the
+   rounding of the labels and this consistency check only; no model output was involved.
+3. **Wear limit (§3.5).** First available VB: 3 µm (eight tools) and 34 µm (T8, whose early runs were removed by the data
+   providers); smallest final VB: 145 µm (T2). Hence **V\* = 140 µm**, with all nine tools usable.
+4. **Code changes.** `lib.TH['DENK']=0.14`; `pipeline.INSP['DENK']='real'` and `mc.make_insp` returns the measured runs
+   (`D[t]['insp_real']`) without added noise when the interval is `'real'`. Nothing else.
